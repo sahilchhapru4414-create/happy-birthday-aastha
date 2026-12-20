@@ -1,0 +1,567 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Happy Birthday CA Aastha Mangtani</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap');
+
+    :root {
+      --bg-cream: #fdf8f3;
+      --bg-blush: #f9ebe8;
+      --gold: #c9a25e;
+      --gold-dark: #a67f3d;
+      --gold-light: #f0dfb8;
+      --text-dark: #3b2d26;
+      --text-muted: #6e5a50;
+      --card-bg: rgba(255, 255, 255, 0.88);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif;
+      background: linear-gradient(135deg, var(--bg-cream) 0%, var(--bg-blush) 100%);
+      color: var(--text-dark);
+      min-height: 100vh;
+      overflow-x: hidden;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem 1rem;
+      position: relative;
+    }
+
+    .sparkles-container {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 0;
+      overflow: hidden;
+    }
+
+    .sparkle {
+      position: absolute;
+      width: 6px;
+      height: 6px;
+      background: radial-gradient(circle, #fff 0%, var(--gold) 60%, transparent 100%);
+      border-radius: 50%;
+      opacity: 0;
+      animation: floatSparkle 6s infinite ease-in-out;
+    }
+
+    @keyframes floatSparkle {
+      0% { transform: translateY(100vh) scale(0); opacity: 0; }
+      20% { opacity: 0.8; }
+      80% { opacity: 0.6; }
+      100% { transform: translateY(-10vh) scale(1.2); opacity: 0; }
+    }
+
+    #confetti-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .container {
+      position: relative;
+      z-index: 1;
+      max-width: 600px;
+      width: 100%;
+      background: var(--card-bg);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(201, 162, 94, 0.35);
+      border-radius: 28px;
+      padding: 2.5rem 2rem;
+      box-shadow: 0 20px 50px rgba(59, 45, 38, 0.08);
+      text-align: center;
+      min-height: 440px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+    }
+
+    .progress-bar {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.55rem;
+      margin-bottom: 1.75rem;
+    }
+
+    .dot {
+      width: 10px;
+      height: 10px;
+      border-radius: 999px;
+      background: rgba(201, 162, 94, 0.28);
+      transition: all 0.3s ease;
+    }
+
+    .dot.active {
+      width: 28px;
+      background: linear-gradient(135deg, var(--gold), var(--gold-dark));
+    }
+
+    .page {
+      display: none;
+      animation: fadeSlideIn 0.45s ease;
+    }
+
+    .page.active {
+      display: block;
+    }
+
+    @keyframes fadeSlideIn {
+      from { opacity: 0; transform: translateY(14px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    .badge {
+      display: inline-block;
+      background: linear-gradient(135deg, var(--gold-light), #fff6e5);
+      color: var(--gold-dark);
+      font-size: 0.76rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      border: 1px solid rgba(201, 162, 94, 0.4);
+      margin-bottom: 1.25rem;
+    }
+
+    h1, h2 {
+      font-family: 'Cormorant Garamond', Georgia, serif;
+      font-weight: 700;
+      line-height: 1.18;
+      color: var(--text-dark);
+      margin-bottom: 0.75rem;
+    }
+
+    h1 {
+      font-size: clamp(2.2rem, 6vw, 3.1rem);
+    }
+
+    h2 {
+      font-size: clamp(1.85rem, 5vw, 2.5rem);
+    }
+
+    .name-highlight {
+      background: linear-gradient(120deg, var(--gold-dark), var(--gold), var(--gold-dark));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      display: block;
+      margin-top: 0.25rem;
+    }
+
+    .page-text {
+      font-size: 1.02rem;
+      line-height: 1.8;
+      color: #4a3a32;
+      max-width: 480px;
+      margin: 0.75rem auto 1.25rem;
+    }
+
+    .heart-hero {
+      font-size: 2.6rem;
+      margin-bottom: 0.75rem;
+      display: block;
+      color: var(--gold-dark);
+    }
+
+    .nav-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      margin-top: 2rem;
+      padding-top: 1.25rem;
+      border-top: 1px dashed rgba(201, 162, 94, 0.35);
+    }
+
+    .nav-row.center-only {
+      justify-content: center;
+    }
+
+    .btn {
+      font-family: inherit;
+      font-size: 0.95rem;
+      font-weight: 600;
+      padding: 0.85rem 1.65rem;
+      border-radius: 999px;
+      border: none;
+      cursor: pointer;
+      transition: transform 0.2s ease, box-shadow 0.2s ease;
+      user-select: none;
+    }
+
+    .btn-primary {
+      background: linear-gradient(135deg, var(--gold) 0%, var(--gold-dark) 100%);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(166, 127, 61, 0.3);
+    }
+
+    .btn-primary:hover {
+      transform: translateY(-2px) scale(1.03);
+      box-shadow: 0 12px 24px rgba(166, 127, 61, 0.42);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text-muted);
+      border: 1px solid rgba(110, 90, 80, 0.25);
+    }
+
+    .btn-ghost:hover {
+      background: rgba(201, 162, 94, 0.08);
+      color: var(--text-dark);
+    }
+
+    .buttons-arena {
+      position: relative;
+      min-height: 150px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      padding: 0.5rem;
+      margin-top: 0.75rem;
+    }
+
+    .btn-mad {
+      background: #f2e5e1;
+      color: #7c5247;
+      border: 1px solid rgba(124, 82, 71, 0.25);
+      position: relative;
+      z-index: 3;
+    }
+
+    .btn-swapped {
+      order: -1;
+    }
+
+    .dodge-hint {
+      font-size: 0.88rem;
+      color: var(--gold-dark);
+      margin-top: 0.65rem;
+      min-height: 1.4rem;
+      font-weight: 600;
+    }
+
+    .forgiven-banner {
+      display: none;
+      background: linear-gradient(135deg, #fff8eb, #fdeee9);
+      border: 1px solid var(--gold);
+      border-radius: 18px;
+      padding: 1.5rem;
+      margin-top: 1rem;
+      animation: popIn 0.45s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+    }
+
+    @keyframes popIn {
+      from { transform: scale(0.85); opacity: 0; }
+      to { transform: scale(1); opacity: 1; }
+    }
+
+    .forgiven-banner h3 {
+      font-family: 'Cormorant Garamond', serif;
+      font-size: 1.75rem;
+      color: var(--gold-dark);
+      margin-bottom: 0.35rem;
+    }
+
+    .forgiven-banner p {
+      font-size: 0.96rem;
+      color: var(--text-dark);
+    }
+
+    @media (max-width: 480px) {
+      .container {
+        padding: 2rem 1.35rem;
+        border-radius: 22px;
+        min-height: 410px;
+      }
+      .btn {
+        padding: 0.78rem 1.35rem;
+        font-size: 0.9rem;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="sparkles-container" id="sparkles"></div>
+  <canvas id="confetti-canvas"></canvas>
+
+  <main class="container">
+    <div>
+      <div class="progress-bar" aria-label="Page progress">
+        <span class="dot active" id="dot-0"></span>
+        <span class="dot" id="dot-1"></span>
+        <span class="dot" id="dot-2"></span>
+        <span class="dot" id="dot-3"></span>
+      </div>
+
+      <!-- PAGE 1 -->
+      <section class="page active" id="page-0">
+        <span class="badge">Birthday Wish</span>
+        <h1>
+          Happy Birthday,
+          <span class="name-highlight">CA Aastha Mangtani</span>
+        </h1>
+        <p class="page-text">
+          May this new year bring you good health, peace of mind, big wins, and every bit of happiness you deserve&mdash;right alongside that hard-earned CA title shining next to your name. &#129293;
+        </p>
+      </section>
+
+      <!-- PAGE 2 -->
+      <section class="page" id="page-1">
+        <span class="badge">Checking In</span>
+        <span class="heart-hero">&#129293;</span>
+        <h2>How Have You Been Doing?</h2>
+        <p class="page-text">
+          It's been a while, and I genuinely wanted to ask how you're doing lately. I hope life has been treating you kindly, work isn't stressing you out too much, and today gives you plenty of reasons to smile.
+        </p>
+      </section>
+
+      <!-- PAGE 3 -->
+      <section class="page" id="page-2">
+        <span class="badge">Just Being Honest</span>
+        <span class="heart-hero">&#129293;</span>
+        <h2>One Little Thing...</h2>
+        <p class="page-text">
+          I don't know how to explain to you, but anyways, I want you to forgive me.
+        </p>
+        <p class="page-text" style="font-size: 0.94rem; color: var(--text-muted);">
+          Our old friendship still means a lot&mdash;no matter how much time passes.
+        </p>
+      </section>
+
+      <!-- PAGE 4 -->
+      <section class="page" id="page-3">
+        <span class="badge">Final Verdict</span>
+        <h2>So... What's the Verdict?</h2>
+        <p class="page-text" style="margin-bottom: 0.5rem;">
+          Go ahead, try to pick one.
+        </p>
+
+        <div class="buttons-arena" id="arena">
+          <button class="btn btn-primary" id="forgiveBtn">Forgiven &#129293;</button>
+          <button class="btn btn-mad" id="madBtn">Still Mad</button>
+        </div>
+        <div class="dodge-hint" id="dodgeHint"></div>
+
+        <div class="forgiven-banner" id="forgivenBanner">
+          <h3>Birthday Truce Unlocked &#129293;</h3>
+          <p>Thank you for forgiving me, CA Aastha. Have the absolute best birthday.</p>
+        </div>
+      </section>
+    </div>
+
+    <div class="nav-row center-only" id="navRow">
+      <button class="btn btn-ghost" id="prevBtn" style="display: none;">&larr; Back</button>
+      <button class="btn btn-primary" id="nextBtn">Next &rarr;</button>
+    </div>
+  </main>
+
+  <script>
+    const sparklesContainer = document.getElementById('sparkles');
+    for (let i = 0; i < 28; i++) {
+      const s = document.createElement('div');
+      s.className = 'sparkle';
+      s.style.left = Math.random() * 100 + 'vw';
+      s.style.animationDelay = Math.random() * 6 + 's';
+      s.style.animationDuration = (4.5 + Math.random() * 4) + 's';
+      const size = 4 + Math.random() * 5;
+      s.style.width = size + 'px';
+      s.style.height = size + 'px';
+      sparklesContainer.appendChild(s);
+    }
+
+    let currentPage = 0;
+    const totalPages = 4;
+    const prevBtn = document.getElementById('prevBtn');
+    const nextBtn = document.getElementById('nextBtn');
+    const navRow = document.getElementById('navRow');
+
+    function showPage(index) {
+      for (let i = 0; i < totalPages; i++) {
+        document.getElementById('page-' + i).classList.toggle('active', i === index);
+        document.getElementById('dot-' + i).classList.toggle('active', i === index);
+      }
+
+      prevBtn.style.display = index > 0 ? 'inline-block' : 'none';
+      nextBtn.style.display = index < totalPages - 1 ? 'inline-block' : 'none';
+
+      if (index === 0) {
+        navRow.classList.add('center-only');
+      } else {
+        navRow.classList.remove('center-only');
+      }
+
+      currentPage = index;
+    }
+
+    prevBtn.addEventListener('click', () => {
+      if (currentPage > 0) showPage(currentPage - 1);
+    });
+
+    nextBtn.addEventListener('click', () => {
+      if (currentPage < totalPages - 1) showPage(currentPage + 1);
+    });
+
+    const madBtn = document.getElementById('madBtn');
+    const forgiveBtn = document.getElementById('forgiveBtn');
+    const arena = document.getElementById('arena');
+    const dodgeHint = document.getElementById('dodgeHint');
+    const forgivenBanner = document.getElementById('forgivenBanner');
+
+    const trickMessages = [
+      "Whoa, that button has commitment issues",
+      "Nice reflexes! Still not letting you stay mad on your birthday.",
+      "Plot twist: positions just swapped!",
+      "Even a CA can't audit this exception",
+      "Shrinking... shrinking... almost forgiven!",
+      "Okay, the system is overriding 'Still Mad' to 'Truce'"
+    ];
+
+    let attempts = 0;
+    let swapped = false;
+
+    function triggerTrick() {
+      attempts++;
+
+      if (attempts >= 7) {
+        madBtn.innerHTML = "Okay, Truce Accepted &#129293;";
+        madBtn.classList.remove('btn-mad');
+        madBtn.classList.add('btn-primary');
+        madBtn.style.transform = 'scale(1.05)';
+        dodgeHint.textContent = "Alright, no more running - click it for confetti!";
+        madBtn.onclick = acceptForgiveness;
+        return;
+      }
+
+      if (attempts % 3 === 0) {
+        swapped = !swapped;
+        madBtn.classList.toggle('btn-swapped', swapped);
+      }
+
+      const scale = Math.max(0.68, 1 - attempts * 0.05);
+      const maxX = Math.max(40, (arena.clientWidth - madBtn.offsetWidth) / 2);
+      const maxY = Math.max(20, (arena.clientHeight - madBtn.offsetHeight) / 2);
+      const randX = Math.round((Math.random() * 2 - 1) * maxX);
+      const randY = Math.round((Math.random() * 2 - 1) * maxY);
+
+      madBtn.style.transform = `translate(${randX}px, ${randY}px) scale(${scale})`;
+
+      if (attempts === 2) {
+        madBtn.textContent = "Still Mad? (Denied)";
+      } else if (attempts === 4) {
+        madBtn.textContent = "Forgiven? (Yes)";
+      } else if (attempts === 5) {
+        madBtn.textContent = "Still Mad";
+      }
+
+      forgiveBtn.style.transform = `scale(${Math.min(1.18, 1 + attempts * 0.03)})`;
+      dodgeHint.textContent = trickMessages[(attempts - 1) % trickMessages.length];
+    }
+
+    madBtn.addEventListener('mouseenter', triggerTrick);
+    madBtn.addEventListener('focus', triggerTrick);
+    madBtn.addEventListener('touchstart', (e) => {
+      if (attempts < 7) {
+        e.preventDefault();
+        triggerTrick();
+      }
+    }, { passive: false });
+    madBtn.addEventListener('click', (e) => {
+      if (attempts < 7) {
+        e.preventDefault();
+        triggerTrick();
+      }
+    });
+
+    const canvas = document.getElementById('confetti-canvas');
+    const ctx = canvas.getContext('2d');
+    let particles = [];
+    let animId = null;
+
+    function resizeCanvas() {
+      canvas.width = window.innerWidth;
+      canvas.height = window.innerHeight;
+    }
+    window.addEventListener('resize', resizeCanvas);
+    resizeCanvas();
+
+    function launchConfetti() {
+      const colors = ['#c9a25e', '#f0dfb8', '#e8a598', '#ffffff', '#d48c7a', '#f7c873'];
+      for (let i = 0; i < 160; i++) {
+        particles.push({
+          x: window.innerWidth / 2,
+          y: window.innerHeight / 2,
+          r: 4 + Math.random() * 6,
+          vx: (Math.random() - 0.5) * 18,
+          vy: (Math.random() - 0.7) * 18 - 4,
+          color: colors[Math.floor(Math.random() * colors.length)],
+          tilt: Math.random() * 10,
+          tiltSpeed: Math.random() * 0.2 + 0.05,
+          gravity: 0.32,
+          opacity: 1
+        });
+      }
+      if (!animId) animateConfetti();
+    }
+
+    function animateConfetti() {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+      particles.forEach((p, idx) => {
+        p.x += p.vx;
+        p.y += p.vy;
+        p.vy += p.gravity;
+        p.vx *= 0.99;
+        p.tilt += p.tiltSpeed;
+        if (p.y > canvas.height * 0.85) {
+          p.opacity -= 0.025;
+        }
+        ctx.save();
+        ctx.globalAlpha = Math.max(0, p.opacity);
+        ctx.fillStyle = p.color;
+        ctx.translate(p.x, p.y);
+        ctx.rotate(p.tilt);
+        ctx.fillRect(-p.r / 2, -p.r / 2, p.r, p.r * 0.6);
+        ctx.restore();
+
+        if (p.opacity <= 0) {
+          particles.splice(idx, 1);
+        }
+      });
+
+      if (particles.length > 0) {
+        animId = requestAnimationFrame(animateConfetti);
+      } else {
+        animId = null;
+        ctx.clearRect(0, 0, canvas.width, canvas.height);
+      }
+    }
+
+    function acceptForgiveness() {
+      arena.style.display = 'none';
+      dodgeHint.style.display = 'none';
+      forgivenBanner.style.display = 'block';
+      launchConfetti();
+      setTimeout(launchConfetti, 450);
+    }
+
+    forgiveBtn.addEventListener('click', acceptForgiveness);
+  </script>
+</body>
+</html>
